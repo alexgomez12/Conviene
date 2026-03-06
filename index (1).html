@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LY98K2Z83S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LY98K2Z83S');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ConViene</title>
+<meta name="theme-color" content="#0a0a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ConViene">
+<meta name="application-name" content="ConViene">
+<link id="pwa-apple-icon" rel="apple-touch-icon">
+<link id="pwa-manifest" rel="manifest">
+<link rel="stylesheet" href="styles.css">
+<!-- Iubenda Cookie Consent Banner (async para no bloquear carga) -->
+<script type="text/javascript">
+var _iub = _iub || [];
+_iub.csConfiguration = {"siteId":4447025,"cookiePolicyId":71650815,"lang":"es","storage":{"useSiteId":true}};
+</script>
+<script type="text/javascript" src="https://cs.iubenda.com/autoblocking/4447025.js" async></script>
+<script type="text/javascript" src="//cdn.iubenda.com/cs/gpp/stub.js" async></script>
+<script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Auto de frente -->
+      <!-- Carrocería principal -->
+      <rect x="6" y="22" width="36" height="16" rx="4" fill="#0a0a0f"/>
+      <!-- Techo / cabina -->
+      <path d="M14 22 L16 13 Q17 11 20 11 L28 11 Q31 11 32 13 L34 22Z" fill="#0a0a0f"/>
+      <!-- Parabrisas -->
+      <path d="M16.5 22 L18 14.5 Q18.5 13 20.5 13 L27.5 13 Q29.5 13 30 14.5 L31.5 22Z" fill="#fbbf24" opacity=".85"/>
+      <!-- Ruedas -->
+      <circle cx="13" cy="38" r="5.5" fill="#1c1c28" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="13" cy="38" r="2.5" fill="#f59e0b"/>
+      <circle cx="35" cy="38" r="5.5" fill="#1c1c28" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="35" cy="38" r="2.5" fill="#f59e0b"/>
+      <!-- Faros -->
+      <rect x="8" y="25" width="7" height="4" rx="2" fill="#fbbf24"/>
+      <rect x="33" y="25" width="7" height="4" rx="2" fill="#fbbf24"/>
+      <!-- Parrilla -->
+      <rect x="19" y="30" width="10" height="3" rx="1.5" fill="#f59e0b" opacity=".6"/>
+      <!-- $ símbolo arriba derecha -->
+      <circle cx="38" cy="10" r="8" fill="#10b981"/>
+      <text x="38" y="14" text-anchor="middle" font-size="11" font-weight="900" font-family="Arial" fill="white">$</text>
+    </svg>
+  </div>
+  <h1>ConViene</h1>
+  <p>¿Te conviene el viaje?</p>
+  <div class="splash-dots"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div></div>
+</div>
+
+<!-- BANNER PWA -->
+<div id="pwa-banner">
+  <div class="pwa-txt">
+    <div class="pwa-ttl">📲 Instalar ConViene</div>
+    <div class="pwa-sub">Acceso directo en tu celular</div>
+  </div>
+  <button id="pwa-install-btn">Instalar</button>
+  <button class="pwa-close" onclick="document.getElementById('pwa-banner').style.display='none'">✕</button>
+</div>
+
+<div class="page">
+  <header>
+    <div class="logo-row">
+      <div class="logo-box">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="22" width="36" height="16" rx="4" fill="#0a0a0f"/>
+          <path d="M14 22 L16 13 Q17 11 20 11 L28 11 Q31 11 32 13 L34 22Z" fill="#0a0a0f"/>
+          <path d="M16.5 22 L18 14.5 Q18.5 13 20.5 13 L27.5 13 Q29.5 13 30 14.5 L31.5 22Z" fill="#fbbf24" opacity=".85"/>
+          <circle cx="13" cy="38" r="5.5" fill="#1c1c28" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="13" cy="38" r="2.5" fill="#f59e0b"/>
+          <circle cx="35" cy="38" r="5.5" fill="#1c1c28" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="35" cy="38" r="2.5" fill="#f59e0b"/>
+          <rect x="8" y="25" width="7" height="4" rx="2" fill="#fbbf24"/>
+          <rect x="33" y="25" width="7" height="4" rx="2" fill="#fbbf24"/>
+          <rect x="19" y="30" width="10" height="3" rx="1.5" fill="#f59e0b" opacity=".6"/>
+          <circle cx="38" cy="10" r="8" fill="#10b981"/>
+          <text x="38" y="14" text-anchor="middle" font-size="11" font-weight="900" font-family="Arial" fill="white">$</text>
+        </svg>
+      </div>
+      <div>
+        <div class="app-title">ConViene</div>
+        <div class="app-sub">¿Te conviene el viaje?</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="cfg-toggle" onclick="abrirTutorial()" style="padding:8px 10px;min-width:36px;justify-content:center" title="Ayuda">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+      <button class="cfg-toggle" onclick="toggleCfg()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M20 12h2M2 12h2M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41"/></svg>
+        Configurar
+      </button>
+    </div>
+  </header>
+
+  <!-- iOS INSTALL TIP -->
+  <div id="ios-tip">
+    <div style="font-size:.85rem;font-weight:700;color:var(--amber);margin-bottom:5px">📲 Instalar como App</div>
+    <div style="font-size:.73rem;color:var(--muted2);line-height:1.6">Tocá <strong style="color:var(--amber2)">Compartir ⎋</strong> → <strong style="color:var(--amber2)">"Agregar a pantalla de inicio"</strong></div>
+  </div>
+
+  <!-- CONFIG PANEL -->
+  <div id="cfg-panel" style="display:none">
+    <div class="card">
+      <div class="card-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg>
+        Mi Auto
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+
+        <!-- Tipo de combustible -->
+        <div class="field">
+          <span class="lbl">Tipo de combustible</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:2px">
+            <div class="fuel-btn activo-fuel" data-fuel="nafta" onclick="selFuel(this)" style="border:2px solid var(--amber);background:rgba(245,158,11,.12);border-radius:11px;padding:10px 6px;text-align:center;cursor:pointer">
+              <div style="font-size:1.3rem">⛽</div>
+              <div style="font-size:.68rem;font-weight:700;color:var(--amber);margin-top:4px;letter-spacing:.5px">NAFTA</div>
+            </div>
+            <div class="fuel-btn" data-fuel="gnc" onclick="selFuel(this)" style="border:2px solid var(--border);background:var(--card2);border-radius:11px;padding:10px 6px;text-align:center;cursor:pointer">
+              <div style="font-size:1.3rem">🔵</div>
+              <div style="font-size:.68rem;font-weight:700;color:var(--muted2);margin-top:4px;letter-spacing:.5px">GNC</div>
+            </div>
+            <div class="fuel-btn" data-fuel="dual" onclick="selFuel(this)" style="border:2px solid var(--border);background:var(--card2);border-radius:11px;padding:10px 6px;text-align:center;cursor:pointer">
+              <div style="font-size:1.3rem">⛽🔵</div>
+              <div style="font-size:.68rem;font-weight:700;color:var(--muted2);margin-top:4px;letter-spacing:.5px">DUAL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nafta -->
+        <div id="cfg-bloque-nafta">
+          <div style="font-size:.68rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)">⛽ Nafta</div>
+          <div class="row2">
+            <div class="field">
+              <span class="lbl">Consumo (L/100km)</span>
+              <input id="cfg-consumo" type="number" class="inp" value="10" step="0.5">
+              <span class="hint">ej: 10 L cada 100km</span>
+            </div>
+            <div class="field">
+              <span class="lbl">Precio ($/litro)</span>
+              <input id="cfg-nafta" type="number" class="inp" value="1350" step="10">
+            </div>
+          </div>
+        </div>
+
+        <!-- GNC -->
+        <div id="cfg-bloque-gnc" style="display:none">
+          <div style="font-size:.68rem;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid rgba(56,189,248,.2)">🔵 GNC</div>
+          <div class="row2">
+            <div class="field">
+              <span class="lbl">Consumo (m³/100km)</span>
+              <input id="cfg-consumo-gnc" type="number" class="inp" value="8" step="0.5">
+              <span class="hint">ej: 8 m³ cada 100km</span>
+            </div>
+            <div class="field">
+              <span class="lbl">Precio ($/m³)</span>
+              <input id="cfg-gnc" type="number" class="inp" value="380" step="10">
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual: km en nafta antes de pasar a GNC -->
+        <div id="cfg-bloque-dual-extra" style="display:none">
+          <div class="field">
+            <span class="lbl">Km en nafta antes de pasar a GNC</span>
+            <input id="cfg-km-nafta-dual" type="number" class="inp" value="3" step="0.5">
+            <span class="hint">El auto arranca en nafta y a los X km pasa a gas</span>
+          </div>
+        </div>
+
+        <!-- Desgaste y mínimo (siempre visible) -->
+        <div style="font-size:.68rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)">🔧 Auto</div>
+        <div class="field">
+          <span class="lbl">Desgaste / km ($) — cubiertas, aceite, service</span>
+          <input id="cfg-desgaste" type="number" class="inp" value="80" step="5">
+          <span class="hint">Estimado: $60–$120/km según el auto</span>
+        </div>
+        <div class="field">
+          <span class="lbl">Ganancia mínima aceptable ($/km)</span>
+          <input id="cfg-minimo" type="number" class="inp" value="300" step="10">
+          <span class="hint">Por debajo de este valor el viaje se marca en amarillo</span>
+        </div>
+
+        <!-- Indicador de costo por km -->
+        <div id="cfg-costo-preview" style="background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);border-radius:10px;padding:10px 14px;font-size:.78rem;color:var(--muted2)">
+          💡 Costo estimado por km (combustible + desgaste): <strong id="cfg-costo-val" style="color:var(--amber)"></strong>
+        </div>
+
+        <button class="btn-calc" onclick="guardarCfg()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar configuración
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRAR VIAJE -->
+  <!-- RESULTADO — arriba del formulario para verlo sin scroll -->
+  <div id="resultado" style="margin:0 14px 12px"></div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+      Nuevo Viaje
+    </div>
+
+    <!-- Plataforma -->
+    <span class="lbl" style="display:block;margin-bottom:8px">Plataforma</span>
+    <div class="plat-grid" style="margin-bottom:16px">
+      <div class="plat-btn activo" data-plat="Uber" onclick="selPlat(this)">
+        <div class="plat-icon pi-uber">U</div><span>UBER</span>
+      </div>
+      <div class="plat-btn" data-plat="DiDi" onclick="selPlat(this)">
+        <div class="plat-icon pi-didi">D</div><span>DIDI</span>
+      </div>
+      <div class="plat-btn" data-plat="Cabify" onclick="selPlat(this)">
+        <div class="plat-icon pi-cabify">C</div><span>CABIFY</span>
+      </div>
+      <div class="plat-btn" data-plat="inDriver" onclick="selPlat(this)">
+        <div class="plat-icon pi-indri">i</div><span>INDRI</span>
+      </div>
+      <div class="plat-btn" data-plat="Otro" onclick="selPlat(this)">
+        <div class="plat-icon pi-otro">?</div><span>OTRO</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+
+      <!-- Fila principal: monto y km viaje -->
+      <div class="row2">
+        <div class="field">
+          <span class="lbl">💰 Monto neto ($)</span>
+          <input id="v-monto" type="number" inputmode="numeric" class="inp" placeholder="3630" oninput="calcLive()" style="font-size:1.15rem;font-weight:700">
+          <span class="hint">Lo que te acredita la plataforma</span>
+        </div>
+        <div class="field">
+          <span class="lbl">📍 Km del viaje</span>
+          <input id="v-km" type="number" inputmode="decimal" class="inp" placeholder="7.1" step="0.1" oninput="calcLive()" style="font-size:1.15rem;font-weight:700">
+          <span class="hint">Los que muestra la app</span>
+        </div>
+      </div>
+
+      <!-- Km muertos -->
+      <div class="row2">
+        <div class="field">
+          <span class="lbl" style="color:#f87171">🚗 Km a buscarlo</span>
+          <input id="v-km-busca" type="number" inputmode="decimal" class="inp" placeholder="0" step="0.1" oninput="calcLive()" style="border-color:rgba(239,68,68,.35)">
+          <span class="hint">0 si estaba cerca</span>
+        </div>
+        <div class="field">
+          <span class="lbl" style="color:#f87171">🛣️ Peajes ($)</span>
+          <input id="v-peajes" type="number" inputmode="numeric" class="inp" placeholder="0" oninput="calcLive()" style="border-color:rgba(239,68,68,.35)">
+          <span class="hint">Total ida y vuelta</span>
+        </div>
+      </div>
+
+      <!-- Duración (opcional, colapsada visualmente) -->
+      <div class="row2" style="opacity:.75">
+        <div class="field">
+          <span class="lbl">⏱ Min. del viaje</span>
+          <input id="v-mins" type="number" inputmode="numeric" class="inp" placeholder="20">
+        </div>
+        <div class="field">
+          <span class="lbl">⏱ Min. a buscarlo</span>
+          <input id="v-mins-busca" type="number" inputmode="numeric" class="inp" placeholder="0">
+        </div>
+      </div>
+      <span class="hint" style="margin-top:-8px">Minutos opcionales — para ver ganancia por hora</span>
+    </div>
+
+    <div class="sep"></div>
+    <button class="btn-calc" onclick="calcularViaje()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analizar Viaje
+    </button>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div id="historial-wrap"></div>
+
+</div><!-- /page -->
+
+<!-- TUTORIAL MODAL -->
+<div id="tutorial-modal" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);overflow-y:auto;padding:20px 14px">
+  <div style="max-width:480px;margin:0 auto;background:var(--card);border:1px solid rgba(245,158,11,.25);border-radius:22px;padding:24px 20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:1px">¿Cómo usar ConViene?</div>
+      <button onclick="cerrarTutorial()" style="background:none;border:none;color:var(--muted2);cursor:pointer;font-size:1.5rem;line-height:1;padding:4px">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--card2);border-radius:14px;padding:16px;border-left:3px solid var(--amber)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--amber);margin-bottom:6px">⚙️ PRIMERO: Configurá tu auto</div>
+        <div style="font-size:.82rem;color:var(--muted2);line-height:1.6">Tocá <strong style="color:var(--txt)">Configurar</strong> y completá el tipo de combustible, cuánto consume tu auto y el precio actual del litro. Hacé lo mismo con el costo de desgaste (cubiertas, aceite, service). Solo tenés que hacerlo una vez.</div>
+      </div>
+      <div style="background:var(--card2);border-radius:14px;padding:16px;border-left:3px solid var(--blue)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:6px">💰 MONTO NETO</div>
+        <div style="font-size:.82rem;color:var(--muted2);line-height:1.6">Es lo que te acredita la app <strong style="color:var(--txt)">después de la comisión</strong> de Uber, DiDi, etc. No el monto que paga el pasajero.</div>
+      </div>
+      <div style="background:var(--card2);border-radius:14px;padding:16px;border-left:3px solid #a78bfa">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:#a78bfa;margin-bottom:6px">📍 KM DEL VIAJE vs KM A BUSCARLO</div>
+        <div style="font-size:.82rem;color:var(--muted2);line-height:1.6"><strong style="color:var(--txt)">Km del viaje</strong> = los que muestra la app desde que sube hasta que baja.<br><strong style="color:#f87171">Km a buscarlo</strong> = los que vos manejás para ir a buscarlo. Estos te cuestan combustible y desgaste sin que te paguen nada, por eso son rojos.</div>
+      </div>
+      <div style="background:var(--card2);border-radius:14px;padding:16px;border-left:3px solid var(--green)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--green);margin-bottom:6px">🚦 EL SEMÁFORO</div>
+        <div style="font-size:.82rem;color:var(--muted2);line-height:1.6">
+          <span style="color:var(--green);font-weight:700">Verde</span> = te conviene, ganás bien por km.<br>
+          <span style="color:#fbbf24;font-weight:700">Amarillo</span> = el viaje es justo, por debajo de tu mínimo.<br>
+          <span style="color:var(--red);font-weight:700">Rojo</span> = perdés plata con ese viaje.
+        </div>
+      </div>
+      <div style="background:var(--card2);border-radius:14px;padding:16px;border-left:3px solid var(--muted)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--muted2);margin-bottom:6px">⏱ MINUTOS (OPCIONAL)</div>
+        <div style="font-size:.82rem;color:var(--muted2);line-height:1.6">Si cargás los minutos, la app te calcula cuánto ganás <strong style="color:var(--txt)">por hora</strong>. Muy útil para comparar si conviene esperar una carrera larga o hacer varias cortas.</div>
+      </div>
+    </div>
+    <button onclick="cerrarTutorial()" style="width:100%;margin-top:20px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0a0a0f;border:none;border-radius:12px;padding:14px;font-size:1rem;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer">¡Entendido, vamos!</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- FIAB BANNER -->
+<div id="fiab-banner">
+  <div class="fiab-inner">
+    <div class="fiab-text">
+      <strong>⚠️ Estás en el navegador de Facebook</strong>
+      Abrí en Chrome o Safari para guardar tus datos y usar todo
+    </div>
+    <button class="fiab-btn" onclick="abrirFiabModal()">Cómo abrir</button>
+    <button class="fiab-close" onclick="document.getElementById('fiab-banner').style.display='none'">✕</button>
+  </div>
+</div>
+
+<!-- FIAB COPY LINK MODAL -->
+<div id="fiab-modal" style="display:none;position:fixed;inset:0;z-index:9999999;background:rgba(0,0,0,.88);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px">
+  <div class="fiab-box">
+    <div style="font-size:2.2rem;margin-bottom:10px">🌐</div>
+    <h3>Abrí ConViene en tu navegador</h3>
+    <p>El navegador interno de Facebook no guarda tus datos correctamente. Seguí estos pasos:</p>
+    <div class="fiab-steps">
+      <div class="fiab-step"><div class="num">1</div><span>Tocá los <strong style="color:#f1f5f9">tres puntos ···</strong> arriba a la derecha de esta pantalla</span></div>
+      <div class="fiab-step"><div class="num">2</div><span>Elegí <strong style="color:#f1f5f9">"Abrir en Chrome"</strong> o <strong style="color:#f1f5f9">"Abrir en navegador externo"</strong></span></div>
+      <div class="fiab-step"><div class="num">3</div><span>Si no aparece esa opción, copiá el link y pegalo en Chrome</span></div>
+    </div>
+    <div class="copy-url" id="fiab-url-display">cargando...</div>
+    <button class="btn-copy" onclick="copiarLinkFiab()">📋 Copiar link</button>
+    <button class="btn-dismiss" onclick="cerrarFiabModal()">Entendido, continuar igual</button>
+  </div>
+</div>
+
+<!-- MODAL FEEDBACK TRIGGER -->
+<div id="feedback-trigger-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);padding:20px;align-items:center;justify-content:center">
+  <div style="max-width:380px;width:100%;background:#16161f;border:1px solid rgba(245,158,11,.3);border-radius:22px;padding:28px 24px">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:2.2rem;margin-bottom:8px">🙏</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:900;color:#f1f5f9;margin-bottom:6px">¿Te está sirviendo ConViene?</div>
+      <div style="font-size:.82rem;color:#94a3b8;line-height:1.6">Soy desarrollador independiente, tu opinión me ayuda un montón. ¡Solo 3 preguntas rápidas!</div>
+    </div>
+
+    <!-- Pregunta 1 -->
+    <div style="margin-bottom:14px">
+      <div style="font-size:.72rem;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">⭐ ¿Cuánto te está ayudando la app?</div>
+      <div style="display:flex;gap:6px" id="fb-rating-btns">
+        <button onclick="selRating(1)" class="fb-rate-btn" data-v="1">😕 Poco</button>
+        <button onclick="selRating(2)" class="fb-rate-btn" data-v="2">🙂 Bastante</button>
+        <button onclick="selRating(3)" class="fb-rate-btn" data-v="3">🔥 Mucho</button>
+      </div>
+    </div>
+
+    <!-- Pregunta 2 -->
+    <div style="margin-bottom:14px">
+      <div style="font-size:.72rem;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">🚗 ¿Qué plataforma usás más?</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="fb-plat-btns">
+        <button onclick="selFbPlat(this)" class="fb-chip-btn">Uber</button>
+        <button onclick="selFbPlat(this)" class="fb-chip-btn">DiDi</button>
+        <button onclick="selFbPlat(this)" class="fb-chip-btn">Cabify</button>
+        <button onclick="selFbPlat(this)" class="fb-chip-btn">inDriver</button>
+        <button onclick="selFbPlat(this)" class="fb-chip-btn">Varias</button>
+      </div>
+    </div>
+
+    <!-- Pregunta 3 -->
+    <div style="margin-bottom:18px">
+      <div style="font-size:.72rem;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">💬 ¿Qué mejorarías? (opcional)</div>
+      <textarea id="fb-comentario" placeholder="Ej: que guarde el precio del combustible automáticamente..." style="width:100%;background:#1c1c28;border:1.5px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;color:#f1f5f9;font-size:.82rem;font-family:'Barlow',sans-serif;resize:none;outline:none;min-height:64px;line-height:1.5"></textarea>
+    </div>
+
+    <button onclick="enviarFeedback()" style="width:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0a0a0f;border:none;border-radius:12px;padding:13px;font-size:1rem;font-weight:900;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer;margin-bottom:8px" id="fb-send-btn">Enviar opinión ✍️</button>
+    <div style="text-align:center"><button onclick="cerrarFeedbackModal()" style="background:none;border:none;color:#64748b;font-size:.82rem;cursor:pointer;padding:6px;font-family:'Barlow',sans-serif">Ahora no</button></div>
+  </div>
+</div>
+
+<!-- FEEDBACK BUTTON -->
+<button id="feedback-btn" onclick="mostrarFeedbackModal()" title="Dejá tu opinión">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span class="fb-label">Dar feedback</span>
+</button>
+
+
+<script src="main.js"></script>
+</body>
+</html>
